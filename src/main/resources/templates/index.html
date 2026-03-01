@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>OAuth2 GitHub Demo</title>
+  <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-6 offset-md-3">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h3 class="text-center">OAuth2 GitHub Demo</h3>
+        </div>
+        <div class="card-body">
+          <div th:if="${name}">
+            <h4>Welcome, <span th:text="${name}">User</span>!</h4>
+            <p>You are already logged in.</p>
+            <div class="d-grid gap-2">
+              <a href="/user" class="btn btn-primary">Go to Profile</a>
+              <a href="/logout" class="btn btn-danger">Logout</a>
+            </div>
+          </div>
+          <div th:unless="${name}">
+            <h4>Welcome to OAuth2 Demo!</h4>
+            <p>Please login with your GitHub account to continue.</p>
+            <div class="d-grid">
+              <a href="/oauth2/authorization/github" class="btn btn-dark">
+                Login with GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
